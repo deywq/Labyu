@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Little Sorry, Carried by a Cat</title>
+<meta name="claude:search" content="A soft, romantic apology website. A cat walks in carrying a pink orchid and lily bouquet and a sealed letter. The letter opens, a flower flies away and its petals fall with answers to a question, then a rain of photo petals ends the story. Looks like a blush-and-cream animated greeting card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ CSS ============ */
+:root{color-scheme:light;--blush:#fde4ea;--cream:#fff8f2;--rose:#e0618a;--deep:#b8325f;--ink:#5b2a3c;
+ --ser:'Playfair Display',Georgia,serif;--sans:'Quicksand',system-ui,sans-serif;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--cream),var(--blush) 70%,#f8cfda)}
+#stage{position:fixed;inset:0;overflow:hidden}
+.mote{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(10vh);opacity:0}15%{opacity:.8}to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+.btn{min-height:52px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(#f394b1,#d9527d);color:#fff;font:600 1.05rem var(--sans);cursor:pointer;box-shadow:0 8px 22px #d9527d55;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.hide{opacity:0;pointer-events:none}
+/* --- cat --- */
+#cat{position:absolute;--w:min(340px,78vw);width:var(--w);left:calc(50% - var(--w)/2);bottom:22vh;transition:left 1.2s,width 1.2s,bottom 1.2s,opacity 1s}
+#cat.side{--w:130px;left:2vw;bottom:3vh}
+#cat svg{display:block;width:100%;overflow:visible}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+.walking .leg{animation:step .5s ease-in-out infinite alternate}
+.walking .leg.b{animation-delay:-.25s}
+@keyframes step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.walking .bodyg{animation:bob .25s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag 1.4s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+.headg{transform-origin:150px 100px}
+.give .headg{animation:lean 1.1s ease}
+@keyframes lean{40%{transform:rotate(16deg) translateX(8px)}}
+#carry{transition:transform 1s,opacity .9s;transform-box:fill-box;transform-origin:50% 50%}
+.give #carry{transform:translate(20px,-60px) scale(1.7);opacity:0}
+#bub{position:absolute;bottom:100%;left:50%;translate:-50% 0;width:max-content;max-width:86vw;background:#fff;padding:12px 20px;border-radius:20px;box-shadow:0 8px 24px #b8325f22;font-weight:600;min-height:48px;transition:opacity .5s}
+#bub:after{content:"";position:absolute;left:62%;top:100%;border:9px solid transparent;border-top-color:#fff}
+#tap{position:absolute;left:50%;translate:-50% 0;bottom:7vh;transition:opacity .6s}
+/* --- bouquet --- */
+#bq{position:absolute;left:50%;translate:-50% 0;bottom:17vh;width:min(78vw,340px);aspect-ratio:400/480;opacity:0;transform:scale(.6);transform-origin:50% 100%;transition:opacity 1s,transform 1.4s}
+#bq.show{opacity:1;transform:none}
+#bq.low{transform:translateY(9vh) scale(.72)}
+#bq svg{width:100%;height:100%;overflow:visible;transform-origin:50% 95%;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.bl,.fl{transform-box:fill-box;transform-origin:50% 50%}
+.bl{animation:bloom 1.5s cubic-bezier(.2,1.3,.4,1) both paused}
+#bq.show .bl{animation-play-state:running}
+@keyframes bloom{from{transform:scale(.05) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.fl{animation:flut 3.6s ease-in-out infinite alternate}
+@keyframes flut{from{transform:rotate(-2.5deg) scale(.99)}to{transform:rotate(2.5deg) scale(1.01)}}
+.sp{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff9,0 0 14px 5px #ffb3c9aa;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:1;transform:translateY(-22px) scale(1)}}
+/* --- envelope --- */
+#env{position:absolute;left:50%;margin-left:-75px;bottom:5vh;width:150px;height:100px;border:0;background:none;cursor:pointer;perspective:600px;opacity:0;pointer-events:none;transition:opacity .8s;animation:glow 2.2s ease-in-out infinite}
+#env.show{opacity:1;pointer-events:auto}
+#env.gone{opacity:0;pointer-events:none}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px #ff8fb4)}}
+#env span{position:absolute;display:block}
+#env .back{inset:0;background:#f2b8c8;border-radius:8px}
+#env .paper{left:10px;right:10px;top:6px;bottom:6px;background:#fff;border-radius:4px;transition:transform .8s .5s}
+#env .front{inset:0;background:linear-gradient(#f9d6df,#f4bfcf);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+#env .flap{left:0;right:0;top:0;height:58px;background:#eaa3b8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s}
+#env.open .flap{transform:rotateX(180deg)}
+#env.open .paper{transform:translateY(-34px)}
+#env .seal{left:50%;top:44px;translate:-50% 0;color:#fff;background:var(--deep);width:26px;height:26px;border-radius:50%;line-height:26px;font-size:14px;z-index:2;transition:opacity .3s}
+#env.open .seal{opacity:0}
+#lt{position:fixed;inset:0;display:grid;place-items:center;background:#5b2a3c55;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s;z-index:20}
+#lt.show{opacity:1;pointer-events:auto}
+#lt .card{width:min(92vw,780px);max-height:86vh;min-height:260px;padding:36px clamp(20px,5vw,48px) 28px;background:#fffdf9;border-radius:6px;box-shadow:0 20px 50px #5b2a3c44;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;overflow-y:auto;transform:translateY(90px);transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+#lt.show .card{transform:none}
+#lt p{font:500 clamp(1.05rem,2.4vw,1.3rem)/1.65 var(--sans);white-space:pre-line;text-align:left;width:100%;letter-spacing:.01em}
+#lt .btn{flex-shrink:0}
+/* --- question & petals --- */
+#q{position:absolute;top:6vh;width:100%;padding:0 16px;text-align:center;font:600 clamp(1.6rem,6.4vw,2.5rem)/1.25 var(--ser);opacity:0;transition:opacity 1.2s}
+#q.show{opacity:1}
+#fly{position:fixed;left:0;top:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:5}
+#fly .fi{position:absolute;inset:0;animation:hov 3.4s ease-in-out infinite alternate}
+@keyframes hov{to{transform:translateY(-10px) rotate(4deg)}}
+.pt,.fp0{width:54px;height:88px;border-radius:50% 50% 46% 46%/78% 78% 22% 22%;background:radial-gradient(ellipse at 50% 85%,#fff3f6,#f9b5ca 45%,#e8709a);box-shadow:inset 0 -6px 12px #fff8,0 4px 10px #b8325f33}
+.fp0{position:absolute;left:50%;top:50%;margin:-88px 0 0 -27px;transform-origin:50% 100%}
+#fly .core{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(#fff3a8,#f0b54a);box-shadow:0 0 12px #ffd77a}
+.fp{position:fixed;left:0;top:0;z-index:6;pointer-events:none}
+.fp.rest{pointer-events:auto}
+.fp.rest .pt{cursor:pointer;animation:rock 2.6s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-8px)}}
+.ans{position:fixed;z-index:8;pointer-events:none;translate:-50% -50%;font:italic 600 clamp(1.5rem,6vw,2.2rem) var(--ser);color:var(--deep);text-shadow:0 2px 12px #fff;white-space:nowrap;animation:pop 2.1s forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.18);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#yes{position:absolute;left:50%;top:48%;translate:-50% -50%;padding:0 54px;min-height:72px;font:600 2.4rem var(--ser);opacity:0;pointer-events:none;transition:opacity 1.4s;animation:glow2 2s ease-in-out infinite}
+#yes.show{opacity:1;pointer-events:auto}
+@keyframes glow2{50%{box-shadow:0 0 38px 10px #ff9fbdaa}}
+/* --- finale --- */
+.rp{position:fixed;left:0;top:0;background-size:cover;background-position:center;border:3px solid #ffffffcc;border-radius:50% 0 50% 0;box-shadow:0 6px 16px #b8325f33;pointer-events:none;z-index:4}
+#msg{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity 2s}
+#msg.show{opacity:1;pointer-events:auto}
+#msg h2{font:600 clamp(1.9rem,8vw,3.2rem)/1.25 var(--ser);padding:26px 34px;background:#fff8f2cc;backdrop-filter:blur(8px);border-radius:28px;box-shadow:0 12px 40px #b8325f2e}
+#snd{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff9;font:600 .9rem var(--sans);cursor:pointer;z-index:30;color:var(--deep);box-shadow:0 4px 14px #b8325f22}
+.fade{opacity:0!important;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.mote{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="q" role="heading" aria-level="1"></div>
+
+  <!-- Scene 1: cat -->
+  <div id="cat">
+    <div id="bub" class="hide" aria-live="polite"></div>
+    <svg viewBox="0 0 220 160" aria-label="A cute cat carrying a bouquet and a letter" role="img">
+      <ellipse cx="105" cy="154" rx="72" ry="5" fill="#b8325f" opacity=".12"/>
+      <path class="tail" d="M52 112C20 108 14 70 34 54" fill="none" stroke="#f3d5bd" stroke-width="12" stroke-linecap="round"/>
+      <g class="bodyg">
+        <rect class="leg b" x="64" y="124" width="14" height="30" rx="7" fill="#f3e2d2"/>
+        <rect class="leg" x="82" y="124" width="14" height="30" rx="7" fill="#fff3e6" stroke="#ecd0b8"/>
+        <ellipse cx="100" cy="108" rx="56" ry="30" fill="#fff3e6" stroke="#ecd0b8"/>
+        <path d="M70 90q8-8 16 0M96 84q8-8 16 0" stroke="#f4c9a6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect class="leg b" x="120" y="124" width="14" height="30" rx="7" fill="#f3e2d2"/>
+        <rect class="leg" x="138" y="124" width="14" height="30" rx="7" fill="#fff3e6" stroke="#ecd0b8"/>
+        <g class="headg">
+          <polygon points="136,58 140,32 158,50" fill="#fff3e6" stroke="#ecd0b8"/><polygon points="141,52 142,40 151,49" fill="#f9b5c6"/>
+          <polygon points="162,50 180,32 184,60" fill="#fff3e6" stroke="#ecd0b8"/><polygon points="168,50 178,40 179,54" fill="#f9b5c6"/>
+          <circle cx="160" cy="76" r="29" fill="#fff3e6" stroke="#ecd0b8"/>
+          <path d="M152 50v8M160 48v9M168 50v8" stroke="#f4c9a6" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="149" cy="74" rx="3.2" ry="4.2" fill="#4a2a35"/><ellipse cx="172" cy="74" rx="3.2" ry="4.2" fill="#4a2a35"/>
+          <circle cx="150" cy="72.5" r="1.1" fill="#fff"/><circle cx="173" cy="72.5" r="1.1" fill="#fff"/>
+          <circle cx="142" cy="84" r="5" fill="#f9a8c0" opacity=".6"/><circle cx="178" cy="84" r="5" fill="#f9a8c0" opacity=".6"/>
+          <polygon points="157,82 165,82 161,87" fill="#ee7fa0"/>
+          <path d="M161 87q-4 5-8 2M161 87q4 5 8 2" stroke="#4a2a35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M132 82l-16-3M132 87l-16 3M190 82l16-3M190 87l16 3" stroke="#c9a58f" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="carry">
+        <g transform="translate(176 90) rotate(14)"><rect width="24" height="16" rx="2" fill="#fff" stroke="#e8a0b4"/><path d="M0 0L12 9L24 0" fill="none" stroke="#e8a0b4"/><circle cx="12" cy="9" r="3" fill="#d9527d"/></g>
+        <g transform="translate(120 100)"><polygon points="0,10 28,10 14,40" fill="#fff0f3" stroke="#f0a9bd"/><circle cx="7" cy="6" r="8" fill="#f48fb1"/><circle cx="19" cy="5" r="8" fill="#fbc3d3"/><circle cx="13" cy="-2" r="7" fill="#e0618a"/></g>
+      </g>
+    </svg>
+  </div>
+  <button id="tap" class="btn hide"></button>
+
+  <!-- Scene 3: bouquet -->
+  <div id="bq" aria-label="A bouquet of pink orchids and lilies" role="img"></div>
+  <button id="env" aria-label="Open the letter"><span class="back"></span><span class="paper"></span><span class="front"></span><span class="flap"></span><span class="seal">&#9829;</span></button>
+
+  <div id="fly"><div class="fi"></div></div>
+  <button id="yes" class="btn"></button>
+</div>
+
+<!-- Scene 4: letter -->
+<div id="lt" role="dialog" aria-modal="true" aria-label="Letter"><div class="card"><p id="ltxt"></p><button id="done" class="btn">Done reading</button></div></div>
+<div id="msg"><h2 id="fin"></h2><button id="replay" class="btn">Replay</button></div>
+<button id="snd" aria-label="Play background music" title="Tap to play background music">&#9835; Tap for sound</button>
+<audio id="bgm" loop preload="auto" playsinline>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ============ CONFIG: edit everything here ============ */
+const CONFIG = {
+  catLine: "My owner wants to give you this.",
+  tapLabel: "Tap to receive",
+  letterText: `hello by,
+i'm sorry po for what i did kanina, i forgot to repost your stories. i know you're so mad at me rn and ayaw mo kong kausapin, i can't do anything naman para masolosyunan yan. I will use nalang my skills just to suyo you. I know naman na you have trust issues and pangit ang tingin sayo sa ginawa ko na di pag repost, it looks like tinatago kita pero mali ka don. It's my fault na naging careless ako sa actions ko, i want to give you the love you deserve through my actions but sometimes nagiging pabaya ako. I'm learning to love you everyday, apology without an improvement is just a lie. I'm always improving myself everyday just to learn you to love by. Hindi man mabilis ang progress ko but i'm doing everything that i can. Hope you will forgive me by, kahit itaboy mo pa ako ng itaboy i'm just here to suyo you,. DI KITA SUSUKUAN KAHIT ANONG MANGYARI. I'M PROVING IT, I'M HERE FOR EVERYTHING YOU HAD AND I WILL ACCEPT IT NO MATTER WHAT. I want this to fix kung kaya ko lang talaga, paulit ulit nalang sorry ko sayo pero nagkakamali na naman ako ulit. I love you as yourself, bakit ako mapapagod sa taong mahal ko? Don't think of this na i don't deserve you due to your problem on yourself. Aware ako na masasaktan ako sa ganon pero i'm still here patiently learning to love you. Hope you understand, i'm still waiting again for your response :(`, // <- LETTER TEXT
+  question: "Sorry na po by, please?",
+  petalAnswers: ["please po", "sige na po", "babawi po me", "papayag nayan", "bati na tayo please", "please please please"], // <- one per petal
+  yesLabel: "Yes",
+  photos: ["letter-photo.jpg.jpg", "e71e5401-dd87-4f82-9db3-615c3e529e3b.jpg", "de2ad60b-fd45-429c-a5de-370697583bd4.jpg", "82f5544b-560c-4ae1-8717-9a6a2ee431c0.jpg", "7f8c702b-9c52-4da1-84b2-8121c8d1b0e4.jpg", "73c5bb40-1529-4855-948b-d217b8ac820b.webp", "3f8e72ba-b2db-4236-86f9-42291a78aceb.jpg", "2cc13f51-316d-4fa9-8976-d227c7204f68.jpg", "125c3fbe-2472-4a8a-b5dd-7b15309c6cb5.jpg", "0cacac50-0064-4146-b182-265993ee373f.jpg"],
+  finalMessage: "Thank you, I love you.",
+  music: "music.mp3"
+};
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, RM ? ms / 5 : ms));
+const A = (el, kf, o) => el.animate(kf, RM ? { ...o, duration: 1, delay: 0, iterations: 1 } : o);
+let seed = 7; const srnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const W = () => innerWidth, H = () => innerHeight;
+async function typeText(el, t) { el.textContent = ""; for (const c of t) { el.textContent += c; await wait(45); } }
+
+/* ============ background motes ============ */
+for (let i = 0; i < 16; i++) {
+  const m = document.createElement("div"), s = 6 + Math.random() * 14;
+  m.className = "mote";
+  m.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${12 + Math.random() * 14}s;animation-delay:${-Math.random() * 20}s`;
+  $("#stage").prepend(m);
+}
+
+/* ============ bouquet artwork (generated SVG) ============ */
+const lily = (x, y, s, r, g, d, id = "") => {
+  const out = [0, 120, 240].map(a => `<g transform="rotate(${a})"><path d="M0 0C-22-26-18-66 0-92C18-66 22-26 0 0Z" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/><path d="M0-10V-80" stroke="#fff" stroke-opacity=".55"/><path d="M-6-30l-2-8M6-40l2-8M-5-56l-2-7" stroke="#b8325f" stroke-opacity=".35"/></g>`).join("");
+  const inn = [60, 180, 300].map(a => `<g transform="rotate(${a}) scale(.9)"><path d="M0 0C-22-26-18-66 0-92C18-66 22-26 0 0Z" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/><path d="M0-10V-80" stroke="#fff" stroke-opacity=".6"/><circle cx="-4" cy="-28" r="1.6" fill="#b8325f" opacity=".5"/><circle cx="5" cy="-38" r="1.6" fill="#b8325f" opacity=".5"/><circle cx="-3" cy="-50" r="1.4" fill="#b8325f" opacity=".5"/></g>`).join("");
+  const st = [0, 1, 2, 3, 4, 5].map(k => `<g transform="rotate(${k * 60 + 20})"><path d="M0 0Q5-18 2-36" stroke="#e8a0b4" fill="none" stroke-width="1.5"/><ellipse cx="2" cy="-38" rx="3" ry="7" fill="#c0562f"/><circle cx="4" cy="-42" r="1.4" fill="#ffd36e"/><circle cx="0" cy="-35" r="1.2" fill="#ffd36e"/></g>`).join("");
+  return `<g ${id ? `id="${id}"` : ""} transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="bl" style="animation-delay:${d}s"><g class="fl" style="animation-delay:${-d * 3}s">${inn}${out}<circle r="7" fill="#e9d98a"/>${st}</g></g></g>`;
+};
+const orchid = (x, y, s, r, g, d) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="bl" style="animation-delay:${d}s"><g class="fl" style="animation-delay:${-d * 2}s">
+ <ellipse cx="0" cy="-42" rx="20" ry="38" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/>
+ <ellipse cx="-44" cy="-6" rx="40" ry="30" transform="rotate(-12 -44 -6)" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/>
+ <ellipse cx="44" cy="-6" rx="40" ry="30" transform="rotate(12 44 -6)" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/>
+ <ellipse cx="-22" cy="36" rx="15" ry="34" transform="rotate(24 -22 36)" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/>
+ <ellipse cx="22" cy="36" rx="15" ry="34" transform="rotate(-24 22 36)" fill="url(#${g})" stroke="#b8325f" stroke-opacity=".25"/>
+ <path d="M-30-8Q-50-2-60 6M30-8Q50-2 60 6M0-20V-70" stroke="#fff" stroke-opacity=".5" fill="none"/>
+ <path d="M0 4C-18 8-22 26-11 36C-4 42 4 42 11 36C22 26 18 8 0 4Z" fill="#e0618a" stroke="#b8325f" stroke-opacity=".4"/>
+ <ellipse cx="0" cy="16" rx="7" ry="6" fill="#ffd36e"/><circle cx="-3" cy="14" r="1.2" fill="#c0562f"/><circle cx="3" cy="17" r="1.2" fill="#c0562f"/><circle cx="-8" cy="26" r="1.3" fill="#fff" opacity=".7"/><circle cx="8" cy="26" r="1.3" fill="#fff" opacity=".7"/>
+ <circle r="7" fill="#fff" stroke="#f3a9c0"/></g></g></g>`;
+const blossom = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bl" style="animation-delay:${d}s">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-9" rx="6" ry="10" transform="rotate(${a})" fill="#f6a9c0" stroke="#e0618a" stroke-opacity=".3"/>`).join("")}<circle r="3" fill="#ffd36e"/></g></g>`;
+
+function buildBouquet() {
+  let leaves = "", bb = "";
+  for (let a = -72; a <= 72; a += 18) leaves += `<path transform="translate(200 310) rotate(${a}) scale(${1.1 + srnd() * .5})" d="M0 0C-20-30-20-85 0-125C20-85 20-30 0 0Z" fill="url(#lf)" stroke="#4d7a5b" stroke-opacity=".4"/>`;
+  for (let i = 0; i < 6; i++) { const a = -60 + i * 24, ex = 200 + Math.sin(a * Math.PI / 180) * 170, ey = 310 - Math.cos(a * Math.PI / 180) * 190;
+    leaves += `<path d="M200 310Q${(200 + ex) / 2} ${(310 + ey) / 2 - 14} ${ex} ${ey}" stroke="#6f9a7c" fill="none" stroke-width="2"/>` + [0, .3, .55, .8].map(t => `<circle cx="${200 + (ex - 200) * (.25 + t * .75)}" cy="${310 + (ey - 310) * (.25 + t * .75)}" r="${9 - t * 3}" fill="#a9c9b6" stroke="#6f9a7c" stroke-opacity=".5"/>`).join(""); }
+  for (let i = 0; i < 28; i++) { const x = 200 + (srnd() - .5) * 340, y = 30 + srnd() * 170;
+    bb += `<path d="M200 310Q${(200 + x) / 2} ${(310 + y) / 2 - 20} ${x} ${y}" stroke="#8fb39a" fill="none"/>` + [0, 1, 2].map(() => `<circle cx="${x + (srnd() - .5) * 14}" cy="${y + (srnd() - .5) * 14}" r="${2.5 + srnd() * 2}" fill="#fff" stroke="#f3b6c8"/>`).join(""); }
+  const defs = `<defs>
+   <radialGradient id="liP" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#fff4f6"/><stop offset=".55" stop-color="#f8aec3"/><stop offset="1" stop-color="#e5668f"/></radialGradient>
+   <radialGradient id="liD" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#ffd3df"/><stop offset=".55" stop-color="#ea6f98"/><stop offset="1" stop-color="#b8325f"/></radialGradient>
+   <radialGradient id="orP" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbc6d6"/><stop offset="1" stop-color="#ee8fb0"/></radialGradient>
+   <radialGradient id="orD" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffe6ee"/><stop offset=".6" stop-color="#f293b7"/><stop offset="1" stop-color="#cf4e86"/></radialGradient>
+   <linearGradient id="lf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5f8f6d"/><stop offset="1" stop-color="#a6caae"/></linearGradient>
+   <linearGradient id="wr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="#f3d9d0"/></linearGradient></defs>`;
+  const flowers = lily(200, 128, .8, 0, "liP", .3, "hero") + orchid(104, 192, .74, -20, "orP", .5) + orchid(300, 182, .72, 18, "orD", .7) +
+    lily(205, 250, .66, 12, "liD", .9) + orchid(312, 268, .5, 32, "orP", 1.1) + lily(92, 272, .5, -38, "liP", 1.2) +
+    blossom(150, 100, 1, 1.3) + blossom(262, 96, .9, 1.4) + blossom(52, 220, .9, 1.5) + blossom(352, 222, .9, 1.6) + blossom(150, 290, .8, 1.5) + blossom(262, 300, .8, 1.6);
+  const wrap = `<polygon points="46,292 200,326 354,292 218,470 182,470" fill="url(#wr)" stroke="#e8c4bc"/><polygon points="46,292 200,326 140,420" fill="#f7b9cb" opacity=".55"/><polygon points="354,292 200,326 262,420" fill="#f7b9cb" opacity=".35"/>
+   <path d="M168 372h64v14h-64z" fill="#e8799b"/><path d="M200 380C170 350 150 372 160 398C175 404 192 392 200 380ZM200 380C230 350 250 372 240 398C225 404 208 392 200 380Z" fill="#f08aa9" stroke="#c94b82" stroke-opacity=".4"/><circle cx="200" cy="380" r="8" fill="#d9527d"/><path d="M196 388l-18 48M204 388l18 48" stroke="#e8799b" stroke-width="7" stroke-linecap="round"/>`;
+  let sp = ""; for (let i = 0; i < 14; i++) sp += `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 80}%;animation-delay:${-Math.random() * 3}s"></i>`;
+  $("#bq").innerHTML = `<svg viewBox="0 0 400 480">${defs}${leaves}${bb}${flowers}${wrap}</svg>${sp}`;
+}
+buildBouquet();
+
+/* ============ photos ============ */
+const ph = i => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${["#ffc9d8", "#f59bb9", "#ffe0d2", "#e885a9"][i % 4]}'/><stop offset='1' stop-color='#fff1f4'/></linearGradient></defs><rect width='100' height='100' fill='url(#g)'/><path d='M50 72C18 50 30 26 50 40C70 26 82 50 50 72Z' fill='#fff' fill-opacity='.85'/></svg>`);
+const loadPhoto = (u, i) => new Promise(r => { const im = new Image(); im.onload = () => r(u); im.onerror = () => r(ph(i)); im.src = u; });
+
+/* ============ scene flow ============ */
+const cat = $("#cat"), bub = $("#bub"), tap = $("#tap"), bq = $("#bq"), env = $("#env"), q = $("#q");
+$("#ltxt").textContent = CONFIG.letterText;
+tap.textContent = CONFIG.tapLabel;
+$("#yes").textContent = CONFIG.yesLabel;
+
+/* 1. cat approaches */
+async function scene1() {
+  await wait(500);
+  cat.classList.add("walking");
+  await A(cat, [{ transform: "translateX(-110vw)" }, { transform: "translateX(0)" }], { duration: 4200, easing: "ease-out" }).finished;
+  cat.classList.remove("walking");
+  bub.classList.remove("hide");
+  await typeText(bub, CONFIG.catLine);
+  await wait(500);
+  tap.classList.remove("hide");
+}
+/* 2. give bouquet + letter, 3. bouquet blooms */
+tap.onclick = async () => {
+  tap.classList.add("hide"); bub.classList.add("hide");
+  $("#stage").classList.add("give");
+  await wait(800);
+  bq.classList.add("show");
+  await wait(1500);
+  cat.classList.add("side");
+  env.classList.add("show");
+};
+/* 4. letter */
+env.onclick = async () => { env.classList.add("open"); await wait(1000); $("#lt").classList.add("show"); $("#done").focus(); };
+$("#done").onclick = async () => { $("#lt").classList.remove("show"); env.classList.add("gone"); await wait(900); scene5(); };
+
+/* 5. flower flies away and returns */
+async function scene5() {
+  const n = CONFIG.petalAnswers.length, hero = $("#hero"), r = hero.getBoundingClientRect();
+  const sx = r.left + r.width / 2, sy = r.top + r.height / 2, fly = $("#fly"), fi = fly.firstElementChild;
+  fi.innerHTML = Array.from({ length: n }, (_, i) => `<div class="fp0" style="transform:rotate(${360 / n * i}deg)"></div>`).join("") + '<div class="core"></div>';
+  const T = (x, y, rot, s = 1) => `translate(${x - 100}px,${y - 100}px) rotate(${rot}deg) scale(${s})`;
+  hero.style.opacity = 0; fly.style.opacity = 1;
+  bq.classList.add("low");
+  await A(fly, [{ transform: T(sx, sy, 0, .6) }, { transform: T(sx + W() * .3, sy - H() * .4, 200, .9) }, { transform: T(W() + 200, -200, 420, .8) }], { duration: 2400, easing: "ease-in" }).finished;
+  const hx = W() / 2, hy = Math.min(H() * .27, 230);
+  await A(fly, [{ transform: T(-200, H() * .35, -60, .8) }, { transform: T(W() * .25, H() * .12, 90, 1) }, { transform: T(hx, hy, 0, 1) }], { duration: 2800, easing: "ease-out" }).finished;
+  fly.style.transform = T(hx, hy, 0, 1);
+  q.textContent = CONFIG.question; q.classList.add("show");
+  scene6(n);
+}
+/* 6. petals fall; tap to pick */
+function scene6(n) {
+  const order = [...Array(n).keys()].sort(() => Math.random() - .5);
+  let done = 0;
+  const petals = [...document.querySelectorAll(".fp0")];
+  (async () => {
+    for (let i = 0; i < n; i++) {
+      await wait(i ? 1900 : 900);
+      const src = petals[i], rc = src.getBoundingClientRect();
+      const sx = rc.left + rc.width / 2, sy = rc.top + rc.height / 2, ang = 360 / n * i;
+      src.style.visibility = "hidden";
+      const el = document.createElement("div"); el.className = "fp";
+      el.innerHTML = '<div class="pt" tabindex="0" role="button"></div>';
+      document.body.appendChild(el);
+      const ex = W() * (order[i] + 1) / (n + 1), ey = H() * (.5 + (i % 2) * .13);
+      const P = (t, k) => `translate(${sx - 27 + (ex - sx) * t + (k % 2 ? 1 : -1) * (t < 1 ? 55 : 0)}px,${sy - 44 + (ey - sy) * t}px) rotate(${ang + t * (200 + i * 40)}deg) scale(${k % 2 ? .82 : 1},1)`;
+      const kf = [0, .3, .65, 1].map((t, k) => ({ transform: P(t, k), offset: t }));
+      await A(el, kf, { duration: 4600, easing: "ease-in-out" }).finished;
+      el.style.transform = kf[3].transform; el.classList.add("rest");
+      const pt = el.firstElementChild, pick = async () => {
+        if (el.dataset.p) return; el.dataset.p = 1;
+        const b = pt.getBoundingClientRect(), a = document.createElement("div");
+        a.className = "ans"; a.textContent = CONFIG.petalAnswers[i];
+        a.style.left = b.left + b.width / 2 + "px"; a.style.top = b.top + b.height / 2 + "px";
+        document.body.appendChild(a); setTimeout(() => a.remove(), RM ? 800 : 2200);
+        await A(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 1300, fill: "forwards" }).finished;
+        el.remove();
+        if (++done === n) { await wait(900); $("#yes").classList.add("show"); }
+      };
+      pt.onclick = pick; pt.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+    }
+  })();
+}
+/* 7. Yes -> 8. petal rain */
+$("#yes").onclick = async () => {
+  $("#yes").classList.remove("show");
+  [q, bq, cat, $("#fly")].forEach(e => e.classList.add("fade"));
+  const list = CONFIG.photos.length ? CONFIG.photos : [1, 2, 3, 4].map(() => "");
+  const urls = await Promise.all(list.map((u, i) => u ? loadPhoto(u, i) : ph(i)));
+  const count = W() < 600 ? 18 : 30;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div"), s = 44 + Math.random() * 56, x0 = Math.random() * (W() - s), r0 = Math.random() * 360, sw = 30 + Math.random() * 70;
+    el.className = "rp";
+    el.style.cssText = `width:${s}px;height:${s * 1.15}px;background-image:url("${urls[i % urls.length]}");filter:blur(${s < 56 ? 1.6 : 0}px);opacity:${s < 56 ? .75 : .95}`;
+    document.body.appendChild(el);
+    if (RM) { el.style.transform = `translate(${x0}px,${Math.random() * H() * .8}px) rotate(${r0}deg)`; continue; }
+    el.animate([0, .35, .7, 1].map((t, k) => ({ transform: `translate(${x0 + (k % 2 ? sw : -sw) * (k && k < 3 ? 1 : 0)}px,${-140 + t * (H() + 280)}px) rotate(${r0 + t * 360}deg)`, offset: t })),
+      { duration: 7000 + Math.random() * 7000, iterations: Infinity, delay: Math.random() * 6000, fill: "backwards" });
+  }
+  await wait(3800);
+  $("#fin").textContent = CONFIG.finalMessage;
+  $("#msg").classList.add("show");
+};
+$("#replay").onclick = () => location.reload();
+
+/* ============ music ============ */
+const bgm = $("#bgm");
+if (CONFIG.music) {
+  // Load the configured MP3 directly in the audio player.
+  bgm.querySelector("source").src = CONFIG.music;
+  bgm.load();
+}
+bgm.volume = .65;
+
+const soundButton = $("#snd");
+const setSoundLabel = (label, title, playing) => {
+  soundButton.textContent = `\u266b ${label}`;
+  soundButton.title = title;
+  soundButton.setAttribute("aria-label", title);
+  soundButton.setAttribute("aria-pressed", String(playing));
+};
+bgm.addEventListener("play", () => {
+  if (!bgm.muted) setSoundLabel("Sound on", "Pause background music", true);
+});
+bgm.addEventListener("pause", () => {
+  setSoundLabel("Tap for sound", "Tap to play background music", false);
+});
+bgm.addEventListener("error", () => {
+  setSoundLabel("Music unavailable", "The background music could not be loaded", false);
+});
+
+soundButton.onclick = async () => {
+  if (!CONFIG.music) {
+    setSoundLabel("Music unavailable", "No background music is configured", false);
+    return;
+  }
+  if (!bgm.paused && !bgm.muted) {
+    bgm.pause();
+    return;
+  }
+  bgm.muted = false;
+  try {
+    await bgm.play();
+    setSoundLabel("Sound on", "Pause background music", true);
+  } catch (error) {
+    bgm.muted = true;
+    console.error("Background music could not be played:", error);
+    const failedToLoad = Boolean(bgm.error);
+    setSoundLabel(
+      failedToLoad ? "Music unavailable" : "Tap to retry",
+      failedToLoad ? `Could not load ${CONFIG.music}` : "Background music could not start. Tap to try again.",
+      false
+    );
+  }
+};
+
+scene1();
+</script>
+</body>
+</html>
