@@ -61,6 +61,10 @@ body{font-family:var(--sans);color:var(--ink);background:radial-gradient(120% 90
 #env{position:absolute;left:50%;margin-left:-75px;bottom:5vh;width:150px;height:100px;border:0;background:none;cursor:pointer;perspective:600px;opacity:0;pointer-events:none;transition:opacity .8s;animation:glow 2.2s ease-in-out infinite}
 #env.show{opacity:1;pointer-events:auto}
 #env.gone{opacity:0;pointer-events:none}
+#letterHint,#petalHint{position:absolute;left:50%;translate:-50% 0;padding:9px 16px;border-radius:999px;background:#fffdf2eF;color:var(--deep);font:600 .95rem var(--sans);text-align:center;box-shadow:0 4px 16px #b8325f22;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:92vw}
+#letterHint{bottom:calc(5vh + 112px)}
+#letterHint.show,#petalHint.show{opacity:1}
+#petalHint{top:calc(6vh + 4rem)}
 @keyframes glow{50%{filter:drop-shadow(0 0 14px #ff8fb4)}}
 #env span{position:absolute;display:block}
 #env .back{inset:0;background:#f2b8c8;border-radius:8px}
@@ -146,6 +150,8 @@ body{font-family:var(--sans);color:var(--ink);background:radial-gradient(120% 90
   <!-- Scene 3: bouquet -->
   <div id="bq" aria-label="A bouquet of pink orchids and lilies" role="img"></div>
   <button id="env" aria-label="Open the letter"><span class="back"></span><span class="paper"></span><span class="front"></span><span class="flap"></span><span class="seal">&#9829;</span></button>
+  <div id="letterHint" aria-live="polite">Click the letter to read it</div>
+  <div id="petalHint" aria-live="polite">Click a petal to reveal its message</div>
 
   <div id="fly"><div class="fi"></div></div>
   <button id="yes" class="btn"></button>
@@ -264,9 +270,10 @@ tap.onclick = async () => {
   await wait(1500);
   cat.classList.add("side");
   env.classList.add("show");
+  $("#letterHint").classList.add("show");
 };
 /* 4. letter */
-env.onclick = async () => { env.classList.add("open"); await wait(1000); $("#lt").classList.add("show"); $("#done").focus(); };
+env.onclick = async () => { $("#letterHint").classList.remove("show"); env.classList.add("open"); await wait(1000); $("#lt").classList.add("show"); $("#done").focus(); };
 $("#done").onclick = async () => { $("#lt").classList.remove("show"); env.classList.add("gone"); await wait(900); scene5(); };
 
 /* 5. flower flies away and returns */
@@ -281,7 +288,7 @@ async function scene5() {
   const hx = W() / 2, hy = Math.min(H() * .27, 230);
   await A(fly, [{ transform: T(-200, H() * .35, -60, .8) }, { transform: T(W() * .25, H() * .12, 90, 1) }, { transform: T(hx, hy, 0, 1) }], { duration: 2800, easing: "ease-out" }).finished;
   fly.style.transform = T(hx, hy, 0, 1);
-  q.textContent = CONFIG.question; q.classList.add("show");
+  q.textContent = CONFIG.question; q.classList.add("show"); $("#petalHint").classList.add("show");
   scene6(n);
 }
 /* 6. petals fall; tap to pick */
@@ -311,7 +318,7 @@ function scene6(n) {
         document.body.appendChild(a); setTimeout(() => a.remove(), RM ? 800 : 2200);
         await A(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 1300, fill: "forwards" }).finished;
         el.remove();
-        if (++done === n) { await wait(900); $("#yes").classList.add("show"); }
+        if (++done === n) { $("#petalHint").classList.remove("show"); await wait(900); $("#yes").classList.add("show"); }
       };
       pt.onclick = pick; pt.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
     }
